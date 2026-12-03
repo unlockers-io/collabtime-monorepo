@@ -19,7 +19,9 @@ import {
 import { THEME_COLORS } from "@/lib/theme-colors";
 
 const geistMono = Geist_Mono({
+  adjustFontFallback: false,
   display: "swap",
+  fallback: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
   subsets: ["latin"],
   variable: "--font-geist-mono",
 });
@@ -100,7 +102,7 @@ const RootLayout = ({
             <div className="mx-auto flex w-full max-w-450 items-center justify-between gap-3">
               <span>
                 ©{" "}
-                <Suspense fallback={null}>
+                <Suspense fallback={<span className="invisible">0000</span>}>
                   <CopyrightYear />
                 </Suspense>{" "}
                 Collabtime · MIT licensed

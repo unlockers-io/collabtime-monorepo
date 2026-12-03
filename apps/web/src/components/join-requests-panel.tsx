@@ -117,16 +117,7 @@ const JoinRequestsPanel = ({ teamId }: JoinRequestsPanelProps) => {
     setIsExpanded((prev) => !prev);
   };
 
-  if (isLoading) {
-    return (
-      <div className="flex items-center gap-2">
-        <Spinner />
-        <span className="text-sm text-muted-foreground">Loading join requests…</span>
-      </div>
-    );
-  }
-
-  if (requests.length === 0) {
+  if (isLoading || requests.length === 0) {
     return null;
   }
 

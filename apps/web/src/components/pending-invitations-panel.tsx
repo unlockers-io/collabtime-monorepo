@@ -85,7 +85,7 @@ export const PendingInvitationsPanel = ({ members, teamId }: Props) => {
   const { data = [], error, isLoading, refetch } = usePendingTeamInvitations(teamId);
 
   if (isLoading) {
-    return <output className="text-sm text-muted-foreground">Loading invitations…</output>;
+    return null;
   }
 
   if (error) {

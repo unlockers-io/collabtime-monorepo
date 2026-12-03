@@ -8,7 +8,7 @@ import { AnimatePresence, m } from "motion/react";
 
 import { SectionCard, SectionCardHeader, SectionCardTitle } from "@/components/section-card";
 import type { PendingInvitation } from "@/lib/home-lists";
-import { expirySuffix } from "@/lib/invitation-expiry";
+import { formatExpiresIn } from "@/lib/invitation-expiry";
 import { useNow } from "@/lib/use-tick";
 
 type InvitationsListProps = {
@@ -50,8 +50,12 @@ const InvitationsList = ({ invitations, isPending, onAccept, onDecline }: Invita
                 </span>
                 <span className="text-xs text-muted-foreground">
                   Invited by {invitation.inviterName}
-                  {expirySuffix(invitation.expiresAt, now)}
                 </span>
+                {invitation.expiresAt !== null && (
+                  <span className="min-h-4 text-xs text-muted-foreground">
+                    {formatExpiresIn(invitation.expiresAt, now)}
+                  </span>
+                )}
               </div>
               <div className="flex shrink-0 items-center gap-1">
                 <Button
