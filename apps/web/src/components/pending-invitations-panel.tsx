@@ -36,7 +36,7 @@ export const PendingInvitationsPanelView = ({
       <button
         aria-controls={id}
         aria-expanded={expanded}
-        className="flex w-full items-center justify-between gap-3 rounded-sm py-2 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+        className="flex w-full items-center justify-between gap-3 rounded-sm py-2 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px"
         onClick={() => {
           setExpanded(!expanded);
         }}

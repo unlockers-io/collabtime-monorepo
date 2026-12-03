@@ -77,14 +77,8 @@ const InvitationsList = ({ invitations, isPending, onAccept, onDecline }: Invita
                   }}
                   size="sm"
                 >
-                  {isPending ? (
-                    <Spinner className="size-4" />
-                  ) : (
-                    <>
-                      <Check className="size-4" />
-                      Accept
-                    </>
-                  )}
+                  {isPending ? <Spinner className="size-4" /> : <Check className="size-4" />}
+                  Accept
                 </Button>
               </div>
             </m.li>

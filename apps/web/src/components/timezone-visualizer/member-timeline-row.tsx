@@ -213,7 +213,7 @@ const GroupHeader = ({ group, isCollapsed, onToggle, rowCount }: GroupHeaderProp
   <button
     aria-controls={`tz-group-${group.id}`}
     aria-expanded={!isCollapsed}
-    className="-ml-1.5 flex w-fit items-center gap-2 rounded-sm px-1.5 py-1 text-xs font-medium text-muted-foreground transition-colors outline-none hover:bg-secondary hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+    className="-ml-1.5 flex w-fit items-center gap-2 rounded-sm px-1.5 py-1 text-xs font-medium text-muted-foreground transition-colors outline-none hover:bg-secondary hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px"
     onClick={onToggle}
     type="button"
   >

@@ -69,7 +69,7 @@ const GroupCard = ({
       type="button"
     >
       <span className="truncate font-medium text-foreground">{group.name}</span>
-      <Pencil className="size-3.5 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover/name:opacity-100 group-focus-visible/name:opacity-100" />
+      <Pencil className="size-3.5 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover/name:opacity-100 group-focus-visible/name:opacity-100 pointer-coarse:opacity-100" />
     </button>
   ) : (
     <span className="truncate font-medium text-foreground">{group.name}</span>

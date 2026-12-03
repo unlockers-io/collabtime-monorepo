@@ -126,7 +126,7 @@ const JoinRequestsPanel = ({ teamId }: JoinRequestsPanelProps) => {
       <button
         aria-controls="join-requests-list"
         aria-expanded={isExpanded}
-        className="flex w-full items-center justify-between gap-3 rounded-sm py-2 outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+        className="flex w-full items-center justify-between gap-3 rounded-sm py-2 outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px"
         onClick={handleToggle}
         type="button"
       >
