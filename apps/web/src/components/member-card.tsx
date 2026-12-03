@@ -23,6 +23,7 @@ import { toast } from "sonner";
 import { ConfirmRemoveDialog } from "@/components/confirm-remove-dialog";
 import { EditMemberDialog } from "@/components/edit-member-dialog";
 import { useTeamWrite } from "@/hooks/use-team-write";
+import { initial } from "@/lib/display-name";
 import { isExpired } from "@/lib/invitation-expiry";
 import { isClaimed } from "@/lib/team-commands";
 import {
@@ -152,16 +153,15 @@ const MemberIdentity = ({
         </TooltipProvider>
       )}
     </p>
-    <p className="truncate text-xs text-muted-foreground">
-      {[
-        member.title,
-        now === null
+    <p className="flex min-w-0 gap-1 text-xs text-muted-foreground">
+      {member.title !== "" && <span className="truncate">{member.title}</span>}
+      <span className="shrink-0">
+        {member.title !== "" && "· "}
+        {now === null
           ? formatTimezoneCity(member.timezone)
-          : formatTimezoneLabel(member.timezone, now),
-        groupName,
-      ]
-        .filter(Boolean)
-        .join(" · ")}
+          : formatTimezoneLabel(member.timezone, now)}
+      </span>
+      {groupName !== undefined && <span className="shrink-3 truncate">· {groupName}</span>}
     </p>
   </div>
 );
@@ -176,7 +176,7 @@ const MemberSchedule = ({ member, now }: { member: TeamMember; now: Date | null 
         <span className="font-sans text-muted-foreground"> local</span>
       </span>
       {status !== null && (
-        <span className="flex items-center gap-1.5 text-muted-foreground">
+        <span className="flex items-center gap-1.5 whitespace-nowrap text-muted-foreground">
           <span
             aria-hidden
             className={cn(
@@ -308,7 +308,7 @@ const MemberCard = ({
     <div className="flex items-start gap-2 py-2.5 text-sm sm:items-center sm:gap-3">
       {dragHandle}
       <div className="flex size-8 shrink-0 items-center justify-center border border-border bg-secondary text-xs font-semibold text-secondary-foreground">
-        {member.name.charAt(0).toUpperCase()}
+        {initial(member.name)}
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:gap-4">

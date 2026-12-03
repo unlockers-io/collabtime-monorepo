@@ -1,6 +1,21 @@
 import { describe, expect, it } from "vitest";
 
-import { normalizeTeamName } from "./display-name";
+import { initial, normalizeTeamName } from "./display-name";
+
+describe("initial", () => {
+  it("uppercases the first letter", () => {
+    expect(initial("dana")).toBe("D");
+  });
+
+  it("keeps an emoji whole", () => {
+    expect(initial("🦊 Fox")).toBe("🦊");
+    expect(initial("👩🏽‍💻 Priya")).toBe("👩🏽‍💻");
+  });
+
+  it("skips leading spaces", () => {
+    expect(initial("  Sam   Lee ")).toBe("S");
+  });
+});
 
 describe("normalizeTeamName", () => {
   it("trims the stored name", () => {

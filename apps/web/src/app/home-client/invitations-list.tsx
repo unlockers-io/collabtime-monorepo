@@ -45,7 +45,7 @@ const InvitationsList = ({ invitations, isPending, onAccept, onDecline }: Invita
               transition={{ duration: 0.12 }}
             >
               <div className="flex min-w-0 flex-col gap-0.5">
-                <span className="truncate font-display text-xl font-semibold tracking-display text-foreground">
+                <span className="line-clamp-2 font-display text-xl font-semibold tracking-display wrap-anywhere text-foreground">
                   {invitation.teamName}
                 </span>
                 <span className="text-xs text-muted-foreground">

@@ -8,7 +8,7 @@ import { HOURS_IN_DAY, MOBILE_TIME_AXIS_HOURS, TIME_AXIS_HOURS, getEdgeAlignment
 
 const TimeAxis = () => (
   <div aria-hidden className="flex gap-2 sm:gap-3">
-    <div className="w-28 shrink-0 sm:w-40" />
+    <div className="w-28 shrink-0 sm:w-40 lg:w-64" />
     <div className="flex flex-1 justify-between">
       {TIME_AXIS_HOURS.map((hour, index, arr) => (
         <div
