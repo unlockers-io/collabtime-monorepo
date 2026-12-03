@@ -161,7 +161,7 @@ const MemberIdentity = ({
           ? formatTimezoneCity(member.timezone)
           : formatTimezoneLabel(member.timezone, now)}
       </span>
-      {groupName !== undefined && <span className="shrink-3 truncate">· {groupName}</span>}
+      {groupName !== undefined && <span className="flex-1 truncate">· {groupName}</span>}
     </p>
   </div>
 );
