@@ -8,7 +8,7 @@ import { GroupCard } from "@/components/group-card";
 import type { TeamGroup } from "@/types";
 
 const DRAG_HANDLE_CLASS =
-  "flex h-8 w-6 shrink-0 cursor-grab items-center justify-center rounded-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:cursor-grabbing";
+  "flex h-8 w-6 shrink-0 cursor-grab touch-none items-center justify-center rounded-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:cursor-grabbing";
 
 type SortableGroupCardProps = {
   canEdit: boolean;
