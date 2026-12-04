@@ -159,5 +159,6 @@ it("shows invitation expiry on the dashboard", async () => {
       : { teams: [] },
   );
   renderLists();
-  expect(await screen.findByText(/Invited by Owner · Expires in 14 days/)).toBeInTheDocument();
+  expect(await screen.findByText("Invited by Owner")).toBeInTheDocument();
+  expect(await screen.findByText("Expires in 14 days")).toBeInTheDocument();
 });

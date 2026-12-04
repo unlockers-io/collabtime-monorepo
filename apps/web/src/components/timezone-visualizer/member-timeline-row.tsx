@@ -4,6 +4,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@repo/ui/components/too
 import { cn } from "@repo/ui/lib/utils";
 import { ChevronRight } from "lucide-react";
 
+import { initial } from "@/lib/display-name";
 import { SLOTS_PER_HOUR } from "@/lib/team-schedule";
 import type { MemberRow } from "@/lib/team-schedule";
 import {
@@ -145,7 +146,7 @@ const MemberTimelineRow = ({
               aria-describedby={descriptionId}
               aria-label={member.name}
               aria-pressed={isCounted}
-              className="group/name flex h-8 w-28 shrink-0 items-center gap-2 rounded-sm text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:w-40 sm:gap-2.5"
+              className="group/name flex h-8 w-28 shrink-0 items-center gap-2 rounded-sm text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:w-40 sm:gap-2.5 lg:w-64"
               onClick={() => {
                 onToggleCounted(member.id);
               }}
@@ -161,7 +162,7 @@ const MemberTimelineRow = ({
                 : "border-dashed border-muted-foreground/60 text-muted-foreground",
             )}
           >
-            {member.name.charAt(0).toUpperCase()}
+            {initial(member.name)}
             {dayOffset !== 0 && (
               <span className="absolute -right-1 -bottom-1 flex h-3.5 min-w-3.5 items-center justify-center bg-foreground px-0.5 font-mono text-micro font-bold text-background">
                 {dayOffset > 0 ? `+${dayOffset}` : dayOffset}
@@ -212,7 +213,7 @@ const GroupHeader = ({ group, isCollapsed, onToggle, rowCount }: GroupHeaderProp
   <button
     aria-controls={`tz-group-${group.id}`}
     aria-expanded={!isCollapsed}
-    className="-ml-1.5 flex w-fit items-center gap-2 rounded-sm px-1.5 py-1 text-xs font-medium text-muted-foreground transition-colors outline-none hover:bg-secondary hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+    className="-ml-1.5 flex w-fit items-center gap-2 rounded-sm px-1.5 py-1 text-xs font-medium text-muted-foreground transition-colors outline-none hover:bg-secondary hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px"
     onClick={onToggle}
     type="button"
   >

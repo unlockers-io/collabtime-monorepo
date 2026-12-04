@@ -10,6 +10,14 @@ export const displayName = (name: string | null, email: string): string => {
   return localPart === "" ? "Someone" : localPart;
 };
 
+const graphemes = new Intl.Segmenter(undefined, { granularity: "grapheme" });
+
+export const initial = (name: string): string => {
+  const [first] = graphemes.segment(name.trim());
+
+  return first?.segment.toUpperCase() ?? "";
+};
+
 /** A workspace's name, or null when it has none worth showing. */
 export const normalizeTeamName = (name: string | null | undefined): string | null => {
   const trimmed = name?.trim() ?? "";

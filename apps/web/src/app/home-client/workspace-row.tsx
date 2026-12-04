@@ -62,7 +62,7 @@ const WorkspaceRow = ({
         <Link
           aria-describedby={detailsId}
           className={cn(
-            "truncate outline-none after:absolute after:-inset-x-4 after:inset-y-0 after:rounded-lg focus-visible:after:ring-2 focus-visible:after:ring-ring",
+            "line-clamp-2 wrap-anywhere outline-none after:absolute after:-inset-x-4 after:inset-y-0 after:rounded-lg focus-visible:after:ring-2 focus-visible:after:ring-ring",
             isArchived
               ? "text-base font-medium text-muted-foreground"
               : "font-display text-xl font-semibold tracking-display text-foreground",
