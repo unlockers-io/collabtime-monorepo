@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import { getEnv } from "./env";
 import { log } from "./observability";
-import { withTimeout } from "./promise-timeout";
+import { TimeoutError, withTimeout } from "./promise-timeout";
 import { createRedisClient, getRedis, isRedisConfigured } from "./redis";
 import { UUIDSchema } from "./validation";
 
@@ -187,8 +187,12 @@ const createTeamEventHub = (deps: TeamEventHubDeps) => {
       );
 
       return ready;
-    } catch {
-      return false;
+    } catch (error) {
+      if (error instanceof TimeoutError) {
+        return false;
+      }
+
+      throw error;
     } finally {
       if (resolveReady) {
         readiness.delete(resolveReady);
