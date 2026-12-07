@@ -14,6 +14,7 @@ import {
   denyJoinRequest,
   getPendingJoinRequests,
 } from "@/lib/actions/join-requests";
+import { initial } from "@/lib/display-name";
 import { queryKeys } from "@/lib/query-keys";
 
 type JoinRequestsPanelProps = {
@@ -60,12 +61,12 @@ const JoinRequestRow = ({ request, teamId }: JoinRequestRowProps) => {
   return (
     <li aria-busy={isBusy} className="flex items-center gap-3 py-2.5">
       <div className="flex size-8 shrink-0 items-center justify-center border border-border bg-secondary text-xs font-semibold text-secondary-foreground">
-        {request.userName.charAt(0).toUpperCase()}
+        {initial(request.userName)}
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col">
         <span className="truncate text-sm font-medium text-foreground">{request.userName}</span>
-        <span className="truncate text-xs text-muted-foreground">{request.userEmail}</span>
+        <span className="text-xs break-all text-muted-foreground">{request.userEmail}</span>
       </div>
 
       <div className="flex shrink-0 items-center gap-1.5">
@@ -116,16 +117,7 @@ const JoinRequestsPanel = ({ teamId }: JoinRequestsPanelProps) => {
     setIsExpanded((prev) => !prev);
   };
 
-  if (isLoading) {
-    return (
-      <div className="flex items-center gap-2">
-        <Spinner />
-        <span className="text-sm text-muted-foreground">Loading join requests…</span>
-      </div>
-    );
-  }
-
-  if (requests.length === 0) {
+  if (isLoading || requests.length === 0) {
     return null;
   }
 
@@ -134,7 +126,7 @@ const JoinRequestsPanel = ({ teamId }: JoinRequestsPanelProps) => {
       <button
         aria-controls="join-requests-list"
         aria-expanded={isExpanded}
-        className="flex w-full items-center justify-between gap-3 rounded-sm py-2 outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+        className="flex w-full items-center justify-between gap-3 rounded-sm py-2 outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:translate-y-px"
         onClick={handleToggle}
         type="button"
       >

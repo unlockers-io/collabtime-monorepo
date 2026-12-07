@@ -23,6 +23,7 @@ const CurrentTimeDisplay = () => {
       <div className={CLOCK_CLASS}>
         <Clock className="size-4 shrink-0 text-muted-foreground" />
         <span className="font-mono text-sm tabular-nums">--:--</span>
+        <span className="invisible font-mono text-xs">UTC+0</span>
       </div>
     );
   }

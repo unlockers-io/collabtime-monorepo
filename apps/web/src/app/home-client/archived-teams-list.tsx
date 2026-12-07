@@ -39,7 +39,7 @@ const ArchivedTeamsList = ({
       <button
         aria-controls={listId}
         aria-expanded={showArchived}
-        className="flex items-center justify-between text-left text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none"
+        className="flex items-center justify-between text-left text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none active:translate-y-px"
         disabled={!ready}
         onClick={() => {
           setShowArchived((prev) => !prev);

@@ -8,7 +8,7 @@ import { AnimatePresence, m } from "motion/react";
 
 import { SectionCard, SectionCardHeader, SectionCardTitle } from "@/components/section-card";
 import type { PendingInvitation } from "@/lib/home-lists";
-import { expirySuffix } from "@/lib/invitation-expiry";
+import { formatExpiresIn } from "@/lib/invitation-expiry";
 import { useNow } from "@/lib/use-tick";
 
 type InvitationsListProps = {
@@ -45,13 +45,17 @@ const InvitationsList = ({ invitations, isPending, onAccept, onDecline }: Invita
               transition={{ duration: 0.12 }}
             >
               <div className="flex min-w-0 flex-col gap-0.5">
-                <span className="truncate font-display text-xl font-semibold tracking-display text-foreground">
+                <span className="line-clamp-2 font-display text-xl font-semibold tracking-display wrap-anywhere text-foreground">
                   {invitation.teamName}
                 </span>
                 <span className="text-xs text-muted-foreground">
                   Invited by {invitation.inviterName}
-                  {expirySuffix(invitation.expiresAt, now)}
                 </span>
+                {invitation.expiresAt !== null && (
+                  <span className="min-h-4 text-xs text-muted-foreground">
+                    {formatExpiresIn(invitation.expiresAt, now)}
+                  </span>
+                )}
               </div>
               <div className="flex shrink-0 items-center gap-1">
                 <Button
@@ -73,14 +77,8 @@ const InvitationsList = ({ invitations, isPending, onAccept, onDecline }: Invita
                   }}
                   size="sm"
                 >
-                  {isPending ? (
-                    <Spinner className="size-4" />
-                  ) : (
-                    <>
-                      <Check className="size-4" />
-                      Accept
-                    </>
-                  )}
+                  {isPending ? <Spinner className="size-4" /> : <Check className="size-4" />}
+                  Accept
                 </Button>
               </div>
             </m.li>

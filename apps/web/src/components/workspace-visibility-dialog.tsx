@@ -116,7 +116,10 @@ const ShareLink = () => {
           variant="outline"
         >
           {hasCopied ? <Check aria-hidden /> : <Copy aria-hidden />}
-          {hasCopied ? "Copied" : "Copy"}
+          <span className="grid justify-items-start *:col-start-1 *:row-start-1">
+            <span className={hasCopied ? "invisible" : undefined}>Copy</span>
+            <span className={hasCopied ? undefined : "invisible"}>Copied</span>
+          </span>
         </Button>
       </div>
     </Field>

@@ -17,7 +17,10 @@ const CopyLinkButton = ({ hasCopied, onCopy, variant }: CopyLinkButtonProps) => 
     <Button className="justify-start" disabled={!ready} onClick={onCopy} variant={variant}>
       <span className="flex items-center gap-2">
         {hasCopied ? <Check className="size-4" /> : <Copy className="size-4" />}
-        {hasCopied ? "Copied" : "Copy link"}
+        <span className="grid justify-items-start *:col-start-1 *:row-start-1">
+          <span className={hasCopied ? "invisible" : undefined}>Copy link</span>
+          <span className={hasCopied ? undefined : "invisible"}>Copied</span>
+        </span>
       </span>
     </Button>
   );
