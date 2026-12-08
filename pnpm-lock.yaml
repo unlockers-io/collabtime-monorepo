@@ -62,8 +62,8 @@ importers:
         specifier: ^1.94.0
         version: 1.94.0
       oxlint-config-awesomeness:
-        specifier: ^5.3.0
-        version: 5.3.0(@nkzw/eslint-plugin@2.0.0(eslint@10.13.0(jiti@2.7.0)))(@shadcn/lint@0.2.0(eslint@10.13.0(jiti@2.7.0)))(eslint-plugin-no-only-tests@3.4.0)(eslint-plugin-perfectionist@5.10.1(eslint@10.13.0(jiti@2.7.0))(typescript@7.0.2))(eslint@10.13.0(jiti@2.7.0))(oxlint-plugin-react-doctor@0.9.23)(oxlint@1.94.0)(systomic@0.4.0)(tsrs@0.25.0-ts7.1.0-beta)(typescript@7.0.2)
+        specifier: ^5.3.1
+        version: 5.3.1(@nkzw/eslint-plugin@2.0.0(eslint@10.13.0(jiti@2.7.0)))(@shadcn/lint@0.2.0(eslint@10.13.0(jiti@2.7.0)))(eslint-plugin-no-only-tests@3.4.0)(eslint-plugin-perfectionist@5.10.1(eslint@10.13.0(jiti@2.7.0))(typescript@7.0.2))(eslint@10.13.0(jiti@2.7.0))(oxlint-plugin-react-doctor@0.9.23)(oxlint@1.94.0)(systomic@0.4.0)(tsrs@0.25.0-ts7.1.0-beta)(typescript@7.0.2)
       oxlint-plugin-react-doctor:
         specifier: ^0.9.23
         version: 0.9.23
@@ -1969,10 +1969,6 @@ packages:
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [win32]
-
-  '@oxlint/plugins@1.95.0':
-    resolution: {integrity: sha512-wb81nObfxWVASxtMQknyL4A387XDVuSIgpL1/wlhWzGpWLAGMzEvI+xWXJ242Bk8qqAmgDwG6ejetKnLISTGGw==}
-    engines: {node: ^12.22.0 || ^14.17.0 || >=16.0.0}
 
   '@oxlint/plugins@1.97.0':
     resolution: {integrity: sha512-8gNwgIg89/v9asupdwKOOapwDbDBDsLO9h9YYGCbg7oUe6UECENHST/4r92L5kwOOR+y853P2SI190gWru4K4g==}
@@ -4785,8 +4781,8 @@ packages:
       vite-plus:
         optional: true
 
-  oxlint-config-awesomeness@5.3.0:
-    resolution: {integrity: sha512-u0Hzi8Ku7R74nOvUBU57YWaXMHSYlWd4Cw5sw61fHVO0mCv8jUIsFUe/KEy5rb1csfEJzSaZPvjbNr/XU2vsdg==}
+  oxlint-config-awesomeness@5.3.1:
+    resolution: {integrity: sha512-T+hj2CStFk/A7KmArhumlfoccKlTShJY1Ihf3PabeNcqRpgk0EjNNnFQHsKFHpN/TttlECy47QsTyF6MaT+/3Q==}
     engines: {node: '>=24'}
     hasBin: true
     peerDependencies:
@@ -6901,8 +6897,6 @@ snapshots:
 
   '@oxlint/binding-win32-x64-msvc@1.94.0':
     optional: true
-
-  '@oxlint/plugins@1.95.0': {}
 
   '@oxlint/plugins@1.97.0': {}
 
@@ -9502,10 +9496,10 @@ snapshots:
       '@oxfmt/binding-win32-ia32-msvc': 0.80.0
       '@oxfmt/binding-win32-x64-msvc': 0.80.0
 
-  oxlint-config-awesomeness@5.3.0(@nkzw/eslint-plugin@2.0.0(eslint@10.13.0(jiti@2.7.0)))(@shadcn/lint@0.2.0(eslint@10.13.0(jiti@2.7.0)))(eslint-plugin-no-only-tests@3.4.0)(eslint-plugin-perfectionist@5.10.1(eslint@10.13.0(jiti@2.7.0))(typescript@7.0.2))(eslint@10.13.0(jiti@2.7.0))(oxlint-plugin-react-doctor@0.9.23)(oxlint@1.94.0)(systomic@0.4.0)(tsrs@0.25.0-ts7.1.0-beta)(typescript@7.0.2):
+  oxlint-config-awesomeness@5.3.1(@nkzw/eslint-plugin@2.0.0(eslint@10.13.0(jiti@2.7.0)))(@shadcn/lint@0.2.0(eslint@10.13.0(jiti@2.7.0)))(eslint-plugin-no-only-tests@3.4.0)(eslint-plugin-perfectionist@5.10.1(eslint@10.13.0(jiti@2.7.0))(typescript@7.0.2))(eslint@10.13.0(jiti@2.7.0))(oxlint-plugin-react-doctor@0.9.23)(oxlint@1.94.0)(systomic@0.4.0)(tsrs@0.25.0-ts7.1.0-beta)(typescript@7.0.2):
     dependencies:
       '@nkzw/eslint-plugin': 2.0.0(eslint@10.13.0(jiti@2.7.0))
-      '@oxlint/plugins': 1.95.0
+      '@oxlint/plugins': 1.97.0
       eslint: 10.13.0(jiti@2.7.0)
       eslint-plugin-no-only-tests: 3.4.0
       eslint-plugin-perfectionist: 5.10.1(eslint@10.13.0(jiti@2.7.0))(typescript@7.0.2)
@@ -10374,7 +10368,7 @@ snapshots:
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
-      postcss: 8.5.33
+      postcss: 8.5.34
       rolldown: 1.2.18
       tinyglobby: 0.2.17
     optionalDependencies:
