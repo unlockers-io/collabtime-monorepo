@@ -62,6 +62,8 @@ test.describe("Login", () => {
 
   test("navigates to signup page", async ({ loginPage, page }) => {
     await loginPage.goto();
+    // Next 16.4.6 never finishes a locked navigation that starts while the link's prefetch is in flight.
+    await page.waitForLoadState("networkidle");
     await instant(page, async () => {
       await loginPage.getSignUpLink().click();
       await page.waitForURL("/register");
