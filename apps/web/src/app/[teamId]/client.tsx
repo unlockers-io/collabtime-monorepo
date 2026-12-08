@@ -110,27 +110,23 @@ const TeamPageClient = ({ isPrivate, owner, returnTo, teamId, viewer }: TeamPage
         viewer={viewer}
       />
 
-      {owner && isVisibilityOpen && (
-        <WorkspaceVisibilityDialog
-          hasPassword={owner.hasPassword}
-          isPrivate={isPrivate}
-          onOpenChange={setIsVisibilityOpen}
-          onSaved={refresh}
-          open={isVisibilityOpen}
-          spaceId={owner.spaceId}
-        />
-      )}
-      {owner && (
-        <DeleteWorkspaceDialog
-          onDeleted={() => {
-            push("/");
-          }}
-          onOpenChange={setIsDeleteWorkspaceOpen}
-          open={isDeleteWorkspaceOpen}
-          spaceId={owner.spaceId}
-          teamName={teamName}
-        />
-      )}
+      <WorkspaceVisibilityDialog
+        hasPassword={owner?.hasPassword ?? false}
+        isPrivate={isPrivate}
+        onOpenChange={setIsVisibilityOpen}
+        onSaved={refresh}
+        open={owner !== null && isVisibilityOpen}
+        spaceId={owner?.spaceId ?? ""}
+      />
+      <DeleteWorkspaceDialog
+        onDeleted={() => {
+          push("/");
+        }}
+        onOpenChange={setIsDeleteWorkspaceOpen}
+        open={owner !== null && isDeleteWorkspaceOpen}
+        spaceId={owner?.spaceId ?? ""}
+        teamName={teamName}
+      />
     </>
   );
 

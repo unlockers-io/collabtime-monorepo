@@ -108,21 +108,19 @@ const GroupCard = ({
         )}
       </div>
 
-      {canEdit && (
-        <ConfirmRemoveDialog
-          confirmLabel="Remove group"
-          description={
-            memberCount === 0
-              ? "The group is empty, so nobody is affected."
-              : `Its ${memberCount} ${memberCount === 1 ? "member stays" : "members stay"} in the workspace, ungrouped.`
-          }
-          isPending={isPending}
-          onConfirm={handleRemove}
-          onOpenChange={setIsRemoveOpen}
-          open={isRemoveOpen}
-          title={`Remove the ${group.name} group?`}
-        />
-      )}
+      <ConfirmRemoveDialog
+        confirmLabel="Remove group"
+        description={
+          memberCount === 0
+            ? "The group is empty, so nobody is affected."
+            : `Its ${memberCount} ${memberCount === 1 ? "member stays" : "members stay"} in the workspace, ungrouped.`
+        }
+        isPending={isPending}
+        onConfirm={handleRemove}
+        onOpenChange={setIsRemoveOpen}
+        open={canEdit && isRemoveOpen}
+        title={`Remove the ${group.name} group?`}
+      />
     </>
   );
 };

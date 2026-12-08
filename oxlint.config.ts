@@ -1,9 +1,10 @@
 import { defineConfig } from "oxlint";
 import awesomeness from "oxlint-config-awesomeness";
 import shadcn from "oxlint-config-awesomeness/shadcn";
+import systomic from "oxlint-config-awesomeness/systomic";
 
 export default defineConfig({
-  extends: [awesomeness, shadcn],
+  extends: [awesomeness, shadcn, systomic],
   // Generated runtime is byte-verified and tested in the control plane.
   ignorePatterns: [".github/ci/*.mjs"],
   overrides: [
@@ -105,5 +106,6 @@ export default defineConfig({
   settings: {
     "react-doctor": { rootDirectory: "apps/web" },
     shadcn: { ui: "@repo/ui/components" },
+    systomic: { packages: ["@repo/*"] },
   },
 });

@@ -45,14 +45,6 @@ const ImportMembersDialog = ({ teamId }: ImportMembersDialogProps) => {
     setImportError(null);
   };
 
-  const handleOpenChange = (next: boolean) => {
-    if (!next) {
-      handleReset();
-    }
-
-    setOpen(next);
-  };
-
   const handleFileRead = (text: string) => {
     setCsvText(text);
     setState({ rows: parseCSV(text), step: "preview" });
@@ -85,7 +77,7 @@ const ImportMembersDialog = ({ teamId }: ImportMembersDialogProps) => {
       toast.success(
         `${result.data.imported} member${result.data.imported === 1 ? "" : "s"} imported`,
       );
-      handleOpenChange(false);
+      setOpen(false);
 
       return;
     }
@@ -99,76 +91,76 @@ const ImportMembersDialog = ({ teamId }: ImportMembersDialogProps) => {
   const invalidCount = (rows?.length ?? 0) - validCount;
 
   return (
-    <Dialog onOpenChange={handleOpenChange} open={open}>
+    <Dialog
+      onOpenChange={setOpen}
+      onOpenChangeComplete={(isOpen) => {
+        if (!isOpen) {
+          handleReset();
+        }
+      }}
+      open={open}
+    >
       <DialogTrigger render={<Button size="sm" type="button" variant="outline" />}>
         <Upload className="size-4" />
         Import from CSV
       </DialogTrigger>
 
       <DialogContent className="sm:max-w-2xl">
-        {open && (
-          <>
-            <DialogHeader>
-              <DialogTitle>Import members</DialogTitle>
-              <DialogDescription>
-                Upload a CSV file or paste data from a spreadsheet. Timezones are matched to the
-                nearest supported one.
-              </DialogDescription>
-            </DialogHeader>
+        <DialogHeader>
+          <DialogTitle>Import members</DialogTitle>
+          <DialogDescription>
+            Upload a CSV file or paste data from a spreadsheet. Timezones are matched to the nearest
+            supported one.
+          </DialogDescription>
+        </DialogHeader>
 
-            <FormAlert message={importError} />
+        <FormAlert message={importError} />
 
-            {rows === null ? (
-              <UploadForm
-                csvText={csvText}
-                onCsvTextChange={setCsvText}
-                onFileRead={handleFileRead}
-              />
-            ) : (
-              <PreviewTable invalidCount={invalidCount} rows={rows} validCount={validCount} />
-            )}
-
-            <DialogFooter>
-              {state.step === "upload" && (
-                <>
-                  <Button
-                    onClick={() => {
-                      handleOpenChange(false);
-                    }}
-                    variant="outline"
-                  >
-                    Cancel
-                  </Button>
-                  <Button disabled={!csvText.trim()} onClick={handlePreview}>
-                    Preview
-                  </Button>
-                </>
-              )}
-              {state.step === "preview" && (
-                <>
-                  <Button onClick={handleReset} variant="outline">
-                    Back
-                  </Button>
-                  <Button
-                    onClick={() => {
-                      void handleImport(state.rows);
-                    }}
-                  >
-                    {`Import ${validCount} member${validCount === 1 ? "" : "s"}`}
-                  </Button>
-                </>
-              )}
-              {state.step === "importing" && (
-                <Button disabled>
-                  <span className="flex items-center gap-2">
-                    <Spinner />
-                    Importing…
-                  </span>
-                </Button>
-              )}
-            </DialogFooter>
-          </>
+        {rows === null ? (
+          <UploadForm csvText={csvText} onCsvTextChange={setCsvText} onFileRead={handleFileRead} />
+        ) : (
+          <PreviewTable invalidCount={invalidCount} rows={rows} validCount={validCount} />
         )}
+
+        <DialogFooter>
+          {state.step === "upload" && (
+            <>
+              <Button
+                onClick={() => {
+                  setOpen(false);
+                }}
+                variant="outline"
+              >
+                Cancel
+              </Button>
+              <Button disabled={!csvText.trim()} onClick={handlePreview}>
+                Preview
+              </Button>
+            </>
+          )}
+          {state.step === "preview" && (
+            <>
+              <Button onClick={handleReset} variant="outline">
+                Back
+              </Button>
+              <Button
+                onClick={() => {
+                  void handleImport(state.rows);
+                }}
+              >
+                {`Import ${validCount} member${validCount === 1 ? "" : "s"}`}
+              </Button>
+            </>
+          )}
+          {state.step === "importing" && (
+            <Button disabled>
+              <span className="flex items-center gap-2">
+                <Spinner />
+                Importing…
+              </span>
+            </Button>
+          )}
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   );
