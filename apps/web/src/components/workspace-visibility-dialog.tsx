@@ -198,6 +198,12 @@ const WorkspaceVisibilityDialog = ({
           onOpenChange(next);
         }
       }}
+      onOpenChangeComplete={(isOpen) => {
+        if (!isOpen) {
+          form.reset();
+          setFormError(null);
+        }
+      }}
       open={open}
     >
       <DialogContent className="sm:max-w-md">

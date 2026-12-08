@@ -145,6 +145,31 @@ describe("workspace privacy", () => {
     expect(readBody(fetchMock.mock.calls[0]?.[1]?.body)).toEqual({ visibility: "public" });
   });
 
+  it("forgets unsaved input once closed and reopens with the saved privacy", async () => {
+    const props = {
+      hasPassword: true,
+      onOpenChange: vi.fn(),
+      onSaved: vi.fn(),
+      spaceId: "space-1",
+    };
+
+    const { rerender } = render(<WorkspaceVisibilityDialog {...props} isPrivate open />);
+    fireEvent.change(screen.getByLabelText("Workspace password"), {
+      target: { value: "GuestPassword123!" },
+    });
+
+    rerender(<WorkspaceVisibilityDialog {...props} isPrivate open={false} />);
+    await waitFor(() => {
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    });
+    rerender(<WorkspaceVisibilityDialog {...props} isPrivate={false} open={false} />);
+    rerender(<WorkspaceVisibilityDialog {...props} isPrivate={false} open />);
+
+    expect(await screen.findByRole("switch", { name: "Private workspace" })).not.toBeChecked();
+    fireEvent.click(screen.getByRole("switch", { name: "Private workspace" }));
+    expect(screen.getByLabelText("Workspace password")).toHaveValue("");
+  });
+
   it("keeps the dialog open after a failed save and reports it until the next change", async () => {
     vi.stubGlobal(
       "fetch",

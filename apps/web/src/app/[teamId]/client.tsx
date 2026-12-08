@@ -5,8 +5,6 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
-import { DeleteWorkspaceDialog } from "@/components/delete-workspace-dialog";
-import { WorkspaceVisibilityDialog } from "@/components/workspace-visibility-dialog";
 import { useTeamLiveUpdates } from "@/hooks/use-team-live-updates";
 import { useTeamQuery } from "@/hooks/use-team-query";
 
@@ -14,6 +12,7 @@ import { useCollapsedGroups } from "./client/use-collapsed-groups";
 import { useDragEnd } from "./client/use-drag-end";
 import { useExcludedMembers } from "./client/use-excluded-members";
 import { useTeamMembership } from "./client/use-team-membership";
+import { OwnerDialogs } from "./owner-dialogs";
 import { TeamSkeleton } from "./team-skeleton";
 import { TeamUnavailable } from "./team-unavailable";
 import { TeamWorkspace } from "./team-workspace";
@@ -37,7 +36,7 @@ type TeamPageClientProps = {
 };
 
 const TeamPageClient = ({ isPrivate, owner, returnTo, teamId, viewer }: TeamPageClientProps) => {
-  const { push, refresh } = useRouter();
+  const { refresh } = useRouter();
   const [isVisibilityOpen, setIsVisibilityOpen] = useState(false);
   const [activeDragType, setActiveDragType] = useState<"group" | "member" | null>(null);
   const [isDeleteWorkspaceOpen, setIsDeleteWorkspaceOpen] = useState(false);
@@ -110,27 +109,15 @@ const TeamPageClient = ({ isPrivate, owner, returnTo, teamId, viewer }: TeamPage
         viewer={viewer}
       />
 
-      {owner && isVisibilityOpen && (
-        <WorkspaceVisibilityDialog
-          hasPassword={owner.hasPassword}
-          isPrivate={isPrivate}
-          onOpenChange={setIsVisibilityOpen}
-          onSaved={refresh}
-          open={isVisibilityOpen}
-          spaceId={owner.spaceId}
-        />
-      )}
-      {owner && (
-        <DeleteWorkspaceDialog
-          onDeleted={() => {
-            push("/");
-          }}
-          onOpenChange={setIsDeleteWorkspaceOpen}
-          open={isDeleteWorkspaceOpen}
-          spaceId={owner.spaceId}
-          teamName={teamName}
-        />
-      )}
+      <OwnerDialogs
+        isDeleteOpen={isDeleteWorkspaceOpen}
+        isPrivate={isPrivate}
+        isVisibilityOpen={isVisibilityOpen}
+        onDeleteOpenChange={setIsDeleteWorkspaceOpen}
+        onVisibilityOpenChange={setIsVisibilityOpen}
+        owner={owner}
+        teamName={teamName}
+      />
     </>
   );
 

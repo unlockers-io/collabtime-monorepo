@@ -18,6 +18,12 @@ import { useMyTeams } from "./use-my-teams";
 const HomeLists = () => {
   const queryClient = useQueryClient();
   const [workspaceToDelete, setWorkspaceToDelete] = useState<WorkspaceToDelete | null>(null);
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+
+  const handleRequestDelete = (workspace: WorkspaceToDelete) => {
+    setWorkspaceToDelete(workspace);
+    setIsDeleteOpen(true);
+  };
 
   const {
     handleAcceptInvitation,
@@ -84,7 +90,7 @@ const HomeLists = () => {
           onArchive={(team) => {
             handleToggleArchive(team, true);
           }}
-          onRequestDelete={setWorkspaceToDelete}
+          onRequestDelete={handleRequestDelete}
           teams={activeTeams}
         />
       )}
@@ -92,7 +98,7 @@ const HomeLists = () => {
       {!isLoadingTeams && (
         <ArchivedTeamsList
           isArchivePending={isArchivePending}
-          onRequestDelete={setWorkspaceToDelete}
+          onRequestDelete={handleRequestDelete}
           onUnarchive={(team) => {
             handleToggleArchive(team, false);
           }}
@@ -100,19 +106,13 @@ const HomeLists = () => {
         />
       )}
 
-      {workspaceToDelete && (
-        <DeleteWorkspaceDialog
-          onDeleted={handleWorkspaceDeleted}
-          onOpenChange={(open) => {
-            if (!open) {
-              setWorkspaceToDelete(null);
-            }
-          }}
-          open
-          spaceId={workspaceToDelete.spaceId}
-          teamName={workspaceToDelete.teamName}
-        />
-      )}
+      <DeleteWorkspaceDialog
+        onDeleted={handleWorkspaceDeleted}
+        onOpenChange={setIsDeleteOpen}
+        open={isDeleteOpen}
+        spaceId={workspaceToDelete?.spaceId ?? ""}
+        teamName={workspaceToDelete?.teamName ?? ""}
+      />
     </>
   );
 };

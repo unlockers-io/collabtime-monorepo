@@ -91,7 +91,7 @@ const RootLayout = ({
         className={`${geistMono.variable} ${inter.variable} ${manrope.variable} flex min-h-dvh flex-col bg-background font-sans text-foreground selection:bg-accent selection:text-accent-foreground`}
       >
         <a
-          className="sr-only px-4 py-2 text-sm font-medium focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-background focus:text-foreground focus:shadow-md focus:ring-2 focus:ring-ring focus:outline-none"
+          className="sr-only px-4 py-2 text-sm font-medium focus-visible:not-sr-only focus-visible:fixed focus-visible:top-2 focus-visible:left-2 focus-visible:z-50 focus-visible:rounded-md focus-visible:bg-background focus-visible:text-foreground focus-visible:shadow-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
           href="#main"
         >
           Skip to content
