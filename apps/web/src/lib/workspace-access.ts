@@ -44,13 +44,10 @@ const createSignature = (data: string, secret: string): string =>
   crypto.createHmac("sha256", secret).update(data).digest("base64url");
 
 const verifySignature = (data: string, signature: string, secret: string): boolean => {
-  const expectedSignature = createSignature(data, secret);
+  const actual = Buffer.from(signature);
+  const expected = Buffer.from(createSignature(data, secret));
 
-  try {
-    return crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expectedSignature));
-  } catch {
-    return false;
-  }
+  return actual.length === expected.length && crypto.timingSafeEqual(actual, expected);
 };
 
 const tokenPayloadSchema = z.object({
