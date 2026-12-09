@@ -1,5 +1,7 @@
 "use client";
 
+import { cn } from "@repo/ui/lib/utils";
+
 import { MINUTES_IN_DAY } from "@/lib/timezones";
 
 type CurrentTimeIndicatorProps = {
@@ -22,14 +24,14 @@ const CurrentTimeIndicator = ({ nowMinute }: CurrentTimeIndicatorProps) => {
     <>
       <div
         aria-hidden
-        className={`${LINE_CLASS} sm:hidden`}
+        className={cn(LINE_CLASS, "sm:hidden")}
         style={{
           "--current-time-indicator-left": `calc(7.5rem + (100% - 7.5rem) * ${fraction})`,
         }}
       />
       <div
         aria-hidden
-        className={`${LINE_CLASS} hidden sm:block`}
+        className={cn(LINE_CLASS, "hidden sm:block")}
         style={{
           "--current-time-indicator-left": `calc(10.75rem + (100% - 10.75rem) * ${fraction})`,
         }}

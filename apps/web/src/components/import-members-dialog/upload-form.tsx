@@ -1,6 +1,7 @@
 "use client";
 
 import { Textarea } from "@repo/ui/components/textarea";
+import { cn } from "@repo/ui/lib/utils";
 import { Download, Upload } from "lucide-react";
 import { useRef, useState } from "react";
 
@@ -45,9 +46,10 @@ const UploadForm = ({ csvText, onCsvTextChange, onFileRead }: UploadFormProps) =
     <div className="flex flex-col gap-4 py-2">
       <button
         aria-label="Upload CSV file: drop a file here or click to browse"
-        className={`flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed px-6 py-8 text-center transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 ${
-          isDragging ? "border-foreground bg-muted" : "border-input hover:bg-muted/50"
-        }`}
+        className={cn(
+          "flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed px-6 py-8 text-center transition-colors outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
+          isDragging ? "border-foreground bg-muted" : "border-input hover:bg-muted/50",
+        )}
         onClick={() => fileInputRef.current?.click()}
         onDragLeave={() => {
           setIsDragging(false);

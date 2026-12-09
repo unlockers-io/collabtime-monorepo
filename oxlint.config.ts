@@ -1,10 +1,11 @@
 import { defineConfig } from "oxlint";
 import awesomeness from "oxlint-config-awesomeness";
+import outtrue from "oxlint-config-awesomeness/outtrue";
 import shadcn from "oxlint-config-awesomeness/shadcn";
 import systomic from "oxlint-config-awesomeness/systomic";
 
 export default defineConfig({
-  extends: [awesomeness, shadcn, systomic],
+  extends: [awesomeness, shadcn, outtrue, systomic],
   // Generated runtime is byte-verified and tested in the control plane.
   ignorePatterns: [".github/ci/*.mjs"],
   overrides: [
@@ -34,10 +35,28 @@ export default defineConfig({
       },
     },
     {
-      files: ["packages/ui/src/components/badge.tsx", "packages/ui/src/components/button.tsx"],
+      files: [
+        "packages/ui/src/components/badge.tsx",
+        "packages/ui/src/components/button.tsx",
+        "packages/ui/src/components/combobox.tsx",
+        "packages/ui/src/components/input-group.tsx",
+      ],
       rules: {
         "perfectionist/sort-jsx-props": "off",
         "perfectionist/sort-objects": "off",
+      },
+    },
+    {
+      // shadcn.lock.json pins these to the source the other repos install, byte for byte.
+      files: [
+        "packages/ui/src/components/combobox.tsx",
+        "packages/ui/src/components/input-group.tsx",
+      ],
+      rules: {
+        "jsx-a11y/click-events-have-key-events": "off",
+        "jsx-a11y/prefer-tag-over-role": "off",
+        "no-use-before-define": "off",
+        "typescript/consistent-type-imports": "off",
       },
     },
     {
@@ -104,6 +123,7 @@ export default defineConfig({
     ],
   },
   settings: {
+    "design-system": { primitives: "@repo/ui/components" },
     "react-doctor": { rootDirectory: "apps/web" },
     shadcn: { ui: "@repo/ui/components" },
     systomic: { packages: ["@repo/*"] },

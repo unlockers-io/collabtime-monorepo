@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import { Section, Text } from "react-email";
 
 type CardProps = {
@@ -7,10 +8,13 @@ type CardProps = {
 };
 
 const Card = ({ accent = false, children, title }: CardProps) => {
-  const accentClasses = accent ? "border-l-4 border-l-primary" : "";
-
   return (
-    <Section className={`border border-border bg-card p-5 break-words ${accentClasses}`}>
+    <Section
+      className={cn(
+        "border border-border bg-card p-5 break-words",
+        accent && "border-l-4 border-l-primary",
+      )}
+    >
       {title !== undefined && title !== "" && (
         <Text className="m-0 mb-2 text-base font-semibold break-words text-foreground">
           {title}

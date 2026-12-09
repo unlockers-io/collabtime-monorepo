@@ -7,6 +7,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@repo/ui/components/tooltip";
+import { cn } from "@repo/ui/lib/utils";
 import { CheckCircle, XCircle } from "lucide-react";
 
 import { getTimezoneOption } from "@/components/timezone-field-options";
@@ -70,7 +71,7 @@ const PreviewTable = ({ invalidCount, rows, validCount }: PreviewTableProps) => 
 
                 return (
                   <tr
-                    className={`border-b border-border last:border-0 ${isValid ? "" : "opacity-50"}`}
+                    className={cn("border-b border-border last:border-0", !isValid && "opacity-50")}
                     key={row.index}
                   >
                     <td className="px-3 py-2 text-muted-foreground tabular-nums">{row.index}</td>

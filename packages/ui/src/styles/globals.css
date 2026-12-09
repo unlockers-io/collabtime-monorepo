@@ -387,3 +387,29 @@
 @utility translate-x-switch-thumb {
   @apply translate-x-[calc(100%-2px)];
 }
+
+@theme inline {
+  --radius-input-kbd: calc(var(--radius) - 5px);
+  --radius-input-button: calc(var(--radius) - 3px);
+}
+
+@theme {
+  --spacing-input-button-offset: 0.3rem;
+  --spacing-input-kbd-offset: 0.15rem;
+}
+
+@utility no-scrollbar {
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@utility min-w-combobox {
+  min-width: calc(var(--anchor-width) + --spacing(7));
+}
+
+@utility max-h-combobox-list {
+  max-height: min(calc(--spacing(72) - --spacing(9)), calc(var(--available-height) - --spacing(9)));
+}
