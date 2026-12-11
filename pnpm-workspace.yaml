@@ -80,5 +80,7 @@ nodeLinker: hoisted
 
 trustPolicy: no-downgrade
 trustPolicyExclude:
+  # One early outtrue release was a staged publish; later ones come from GitHub Actions OIDC with provenance.
+  - outtrue@0.7.0
   - prisma@7.10.0
   - tsrs@0.25.0-ts7.1.0-beta

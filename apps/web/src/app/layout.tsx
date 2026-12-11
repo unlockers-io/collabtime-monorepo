@@ -2,6 +2,7 @@ import "@/styles/globals.css";
 
 import { displayName, origins } from "@repo/identity";
 import { Toaster } from "@repo/ui/components/sonner";
+import { cn } from "@repo/ui/lib/utils";
 import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Inter, Manrope } from "next/font/google";
 import { Suspense } from "react";
@@ -88,7 +89,12 @@ const RootLayout = ({
   return (
     <html className="antialiased" lang="en" suppressHydrationWarning>
       <body
-        className={`${geistMono.variable} ${inter.variable} ${manrope.variable} flex min-h-dvh flex-col bg-background font-sans text-foreground selection:bg-accent selection:text-accent-foreground`}
+        className={cn(
+          geistMono.variable,
+          inter.variable,
+          manrope.variable,
+          "flex min-h-dvh flex-col bg-background font-sans text-foreground selection:bg-accent selection:text-accent-foreground",
+        )}
       >
         <a
           className="sr-only px-4 py-2 text-sm font-medium focus-visible:not-sr-only focus-visible:fixed focus-visible:top-2 focus-visible:left-2 focus-visible:z-50 focus-visible:rounded-md focus-visible:bg-background focus-visible:text-foreground focus-visible:shadow-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"

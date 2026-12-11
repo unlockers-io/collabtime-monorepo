@@ -22,6 +22,11 @@
       "registrySha256": "e73e3fe00ab2e14c4db1dccb1ff5c67041a94c0926ac3216c1dc6dd6dee9d7e0",
       "sha256": "b9fb8d4a85ad45ab819b95a1adf56b40fc50e35c5cfb32668d78b4a47f112ac3"
     },
+    "src/components/combobox.tsx": {
+      "registry": "@shadcn/combobox",
+      "registrySha256": "d4b9231b00428269f6fa42bf3e26714f15c69245f35b62d1bbae6d1a4853d314",
+      "sha256": "d8dd46e710e27221fbb059e90029f03c7e075a753f90dc439e0dd3a3fc9ef4ba"
+    },
     "src/components/dialog.tsx": {
       "registry": "@shadcn/dialog",
       "registrySha256": "40fc321d25eb9590d07db54b00d9bc1a74274a549aa06d5915a34ba302ed8b94",
@@ -36,6 +41,11 @@
       "registry": "@shadcn/field",
       "registrySha256": "586110f5563cbb5dc0929207ee34361f1349cf2f816465799c60b98821e4cedc",
       "sha256": "fbfc85c0b7dea9a152557740ed3d2c7b09fc73c6b1d974e7206d08c0c69d3d23"
+    },
+    "src/components/input-group.tsx": {
+      "registry": "@shadcn/input-group",
+      "registrySha256": "acf9c5497a6c844dee87fbd4afefb6cd8be9ce50d050d14d58a340d955e517a1",
+      "sha256": "df98f7eee8648d4b07ec71bc992c16a83b54712af8b27727361586ac59c2bfa2"
     },
     "src/components/input.tsx": {
       "registry": "@shadcn/input",
@@ -104,6 +114,10 @@
         "--container-switch: 32px;",
         "--container-switch-sm: 24px;",
         "--layout-max-w-dialog-viewport: calc(100% - 2rem);",
+        "--radius-input-kbd: calc(var(--radius) - 5px);",
+        "--radius-input-button: calc(var(--radius) - 3px);",
+        "--spacing-input-button-offset: 0.3rem;",
+        "--spacing-input-kbd-offset: 0.15rem;",
         "@utility card-spacing {\n  --card-spacing: --spacing(4);\n}",
         "@utility card-spacing-sm {\n  --card-spacing: --spacing(3);\n}",
         "@utility grid-cols-content-action {\n  grid-template-columns: 1fr auto;\n}",
@@ -111,7 +125,10 @@
         "@utility toaster {\n  --normal-bg: var(--popover);\n  --normal-text: var(--popover-foreground);\n  --normal-border: var(--border);\n  --border-radius: var(--radius);\n}",
         "@utility transition-input {\n  transition-property: color, box-shadow;\n  transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));\n  transition-duration: var(--tw-duration, var(--default-transition-duration));\n}",
         "@utility translate-y-tooltip-arrow {\n  @apply translate-y-[calc(-50%-2px)];\n}",
-        "@utility translate-x-switch-thumb {\n  @apply translate-x-[calc(100%-2px)];\n}"
+        "@utility translate-x-switch-thumb {\n  @apply translate-x-[calc(100%-2px)];\n}",
+        "@utility no-scrollbar {\n  &::-webkit-scrollbar {\n    display: none;\n  }\n  -ms-overflow-style: none;\n  scrollbar-width: none;\n}",
+        "@utility min-w-combobox {\n  min-width: calc(var(--anchor-width) + --spacing(7));\n}",
+        "@utility max-h-combobox-list {\n  max-height: min(calc(--spacing(72) - --spacing(9)), calc(var(--available-height) - --spacing(9)));\n}"
       ]
     }
   ]
