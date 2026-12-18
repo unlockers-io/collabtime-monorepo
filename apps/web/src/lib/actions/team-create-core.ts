@@ -1,4 +1,3 @@
-import { getPrisma } from "@/lib/db";
 import type { authenticate } from "@/lib/team-auth";
 import type { TeamMember, TeamRecord } from "@/types";
 
@@ -22,9 +21,22 @@ type TeamCreateDeps = {
 
 const ROUTE = "actions/team-create";
 
-/** The space, its contents and the creator's admin membership exist together or not at all. */
-const persistTeam = (userId: string, team: TeamRecord): Promise<void> =>
+/**
+ * The space, its contents and the creator's admin membership exist together or not at all.
+ * The per-user lock makes the administration count and the new membership one step.
+ */
+const persistTeam = (userId: string, team: TeamRecord): Promise<boolean> =>
   withTeamTransaction(team.id, async (transaction) => {
+    await transaction.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${`administered:${userId}`}, 0))`;
+
+    const administered = await transaction.membership.count({
+      where: { role: "ADMIN", userId },
+    });
+
+    if (administered >= MAX_TEAMS_PER_USER) {
+      return false;
+    }
+
     await transaction.space.create({
       data: { isPrivate: false, ownerId: userId, teamId: team.id },
     });
@@ -32,6 +44,8 @@ const persistTeam = (userId: string, team: TeamRecord): Promise<void> =>
     await transaction.membership.upsert(
       membershipUpsert({ role: "ADMIN", teamId: team.id, userId }),
     );
+
+    return true;
   });
 
 const createTeamAction = (deps: TeamCreateDeps) => {
@@ -54,17 +68,6 @@ const createTeamAction = (deps: TeamCreateDeps) => {
         };
       }
 
-      const administered = await getPrisma().membership.count({
-        where: { role: "ADMIN", userId: user.id },
-      });
-
-      if (administered >= MAX_TEAMS_PER_USER) {
-        return {
-          error: `You can administer up to ${MAX_TEAMS_PER_USER} workspaces`,
-          success: false,
-        };
-      }
-
       const teamId = deps.createId();
 
       const zone = TimezoneSchema.safeParse(timezone);
@@ -75,13 +78,20 @@ const createTeamAction = (deps: TeamCreateDeps) => {
         userId: user.id,
       });
 
-      await persistTeam(user.id, {
+      const persisted = await persistTeam(user.id, {
         createdAt: deps.now().toISOString(),
         groups: [],
         id: teamId,
         members: [creator],
         name: parsed.data,
       });
+
+      if (!persisted) {
+        return {
+          error: `You can administer up to ${MAX_TEAMS_PER_USER} workspaces`,
+          success: false,
+        };
+      }
 
       return { data: teamId, success: true };
     } catch (error) {
