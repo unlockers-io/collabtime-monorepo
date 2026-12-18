@@ -94,4 +94,27 @@ describe("create team", () => {
     expect(result.success).toBe(count < 50);
     expect((await created()) !== null).toBe(count < 50);
   });
+
+  it("lets only one of two concurrent creates take the last slot", async () => {
+    await administer(49);
+    createId.mockReturnValueOnce(TEAM_ID).mockReturnValueOnce(crypto.randomUUID());
+
+    const createDistinct = createTeamAction({
+      authenticate: guards.authenticate,
+      createId,
+      createMember: (overrides) => createTestMember({ id: crypto.randomUUID(), ...overrides }),
+      now: () => new Date("2026-01-01"),
+      reportError: vi.fn<() => void>(),
+    });
+
+    const results = await Promise.all([
+      createDistinct("Europe/Berlin", "First"),
+      createDistinct("Europe/Berlin", "Second"),
+    ]);
+
+    expect(results.filter((result) => result.success)).toHaveLength(1);
+    expect(await getPrisma().membership.count({ where: { role: "ADMIN", userId: USER_ID } })).toBe(
+      50,
+    );
+  });
 });
