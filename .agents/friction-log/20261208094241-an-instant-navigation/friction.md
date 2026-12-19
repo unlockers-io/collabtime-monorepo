@@ -1,6 +1,7 @@
 ---
 title: 'An `instant()` navigation hangs when the click races the link prefetch on next 16.4.6'
 severity: 'minor'
+issue: 'unlockers-io/collabtime-monorepo#383'
 ---
 
 ## Expected Behavior
